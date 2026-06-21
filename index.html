@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeleZo IPTV</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">📺</div>
+                <div class="brand-text">
+                    <h1>NexaTV</h1>
+                    <p>Live TV Streaming</p>
+                </div>
+            </div>
+
+            <div class="now-playing-pill">
+                <span class="dot"></span>
+                <span>Now Cast: <strong id="nowPlayingText">No channel selected</strong></span>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn" id="favFilterBtn" title="Favorites only">❤</button>
+                <button class="icon-btn" id="reloadBtn" title="Reload all sources">↻</button>
+            </div>
+        </header>
+
+        <!-- MAIN -->
+        <main class="main-layout">
+            <!-- LEFT -->
+            <section class="player-section">
+                <div class="player-card">
+                    <div class="video-wrap" id="videoWrap">
+                        <video id="videoPlayer" playsinline controls></video>
+
+                        <div class="player-overlay" id="playerOverlay">
+                            <div class="overlay-content">
+                                <div class="overlay-logo">📺</div>
+                                <h2 id="overlayTitle">Select a channel</h2>
+                                <p>Choose any channel from the right panel to start streaming.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="player-meta">
+                        <div class="channel-meta-left">
+                            <img id="channelLogoLarge" class="channel-logo-large" src="" alt="" />
+                            <div>
+                                <h3 id="channelTitle">No channel selected</h3>
+                                <p id="channelGroup">Group: —</p>
+                                <p id="channelSource" class="channel-source-text">Source: —</p>
+                            </div>
+                        </div>
+
+                        <div class="player-controls-bar">
+                            <button class="small-btn" id="playPauseBtn">Play/Pause</button>
+                            <button class="small-btn" id="muteBtn">Mute</button>
+                            <button class="small-btn" id="fullscreenBtn">Fullscreen</button>
+                            <button class="small-btn" id="favoriteBtn">☆ Favorite</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="playlist-source-card">
+                    <div class="source-head">
+                        <h3>Custom Sources</h3>
+                        <button class="small-btn" id="applyCustomBtn">Apply</button>
+                    </div>
+
+                    <div class="source-body">
+                        <label class="source-label">Extra Playlist URLs (one per line)</label>
+                        <textarea id="extraPlaylistsInput" class="source-textarea"
+                            placeholder="https://example.com/playlist1.m3u&#10;https://example.com/playlist2.m3u"></textarea>
+
+                        <label class="source-label">
+                            Manual Channels (JSON array)
+                        </label>
+                        <textarea id="manualChannelsInput" class="source-textarea" placeholder='[
+  {
+    "name": "Somoy TV",
+    "url": "https://example.com/somoy.m3u8",
+    "group": "Bangla TV",
+    "logo": "https://example.com/somoy.png"
+  }
+]'></textarea>
+
+                        <small>
+                            এখানে চাইলে extra playlist URL আর direct m3u8 channel add করতে পারবে।
+                            এগুলো localStorage-এ save হবে।
+                        </small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT -->
+            <aside class="sidebar">
+                <div class="sidebar-top">
+                    <div class="search-box">
+                        <span>🔍</span>
+                        <input id="searchInput" type="text" placeholder="Search channel lists..." />
+                    </div>
+
+                    <div id="validationInfo" class="validation-info"></div>
+
+                    <div class="tab-row" id="dynamicTabs"></div>
+                </div>
+
+                <div class="channel-grid" id="channelGrid"></div>
+            </aside>
+        </main>
+
+        <footer class="footer">
+            <p>
+                TeleZo does not host any content. Streams are loaded from external M3U playlists and custom sources.
+            </p>
+        </footer>
+    </div>
+
+    <script src="sources.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
